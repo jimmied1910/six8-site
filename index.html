@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Six-8 ($SIX8) — Doing Great</title>
+  <style>
+    :root {
+      --bg-main: #dff5d9;      /* soft green */
+      --bg-card: #ffffff;
+      --text-dark: #0f2a12;
+      --accent: #1c5e2c;
+      --radius-lg: 24px;
+      --radius-sm: 12px;
+      --border-card: #b7dfb1;
+      --font-stack: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-main);
+      font-family: var(--font-stack);
+      color: var(--text-dark);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1200px;
+      padding: 2rem 1.25rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-dark);
+    }
+
+    .brand .logo-circle {
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at 30% 30%, #ffb7c8 0%, #ff6f92 60%, #c1436d 100%);
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+
+    /* lil cartoon "brain lift" face */
+    .logo-circle::before,
+    .logo-circle::after {
+      content: "";
+      position: absolute;
+      background: var(--accent);
+      top: 16px;
+      width: 6px;
+      height: 4px;
+      border-radius: 2px;
+    }
+    .logo-circle::before { left: 11px; }
+    .logo-circle::after  { right: 11px; }
+    .logo-mouth {
+      position: absolute;
+      bottom: 9px;
+      left: 50%;
+      width: 12px;
+      height: 6px;
+      border: 3px solid var(--accent);
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+      transform: translateX(-50%);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: .9rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      background: rgba(28,94,44,.08);
+      padding: .5rem .75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(28,94,44,.2);
+    }
+
+    nav a.cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(28,94,44,.4);
+    }
+
+    /* HERO */
+    .hero {
+      width: 100%;
+      max-width: 1200px;
+      padding: 2rem 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2rem, 2vw + 1rem, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 1rem;
+      text-shadow: 0 4px 16px rgba(0,0,0,.15);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--accent);
+      padding: .4rem .6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy p {
+      font-size: 1rem;
+      max-width: 40ch;
+      margin: 0 0 1.5rem;
+      color: var(--text-dark);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      border: 2px solid var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: .9rem;
+      padding: .75rem 1rem;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      box-shadow: 0 12px 24px rgba(28,94,44,.45);
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .btn-ghost {
+      background: rgba(28,94,44,.08);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .9rem;
+      padding: .75rem 1rem;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-card);
+      padding: 1.5rem;
+      box-shadow:
+        0 20px 40px rgba(0,0,0,.12),
+        0 2px 4px rgba(0,0,0,.05) inset;
+      position: relative;
+    }
+
+    .hero-chip {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 600;
+      background: rgba(28,94,44,.08);
+      color: var(--accent);
+      border: 1px solid rgba(28,94,44,.2);
+      border-radius: 999px;
+      padding: .4rem .6rem;
+      margin-bottom: .75rem;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 .5rem;
+      font-size: 1rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .hero-card h2 span.ticker {
+      font-family: monospace;
+      background: #000;
+      color: #00ff7f;
+      font-size: .8rem;
+      padding: .25rem .5rem;
+      border-radius: var(--radius-sm);
+      line-height: 1.2;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat-box {
+      background: rgba(28,94,44,.05);
+      border: 1px solid rgba(28,94,44,.2);
+      border-radius: var(--radius-sm);
+      padding: .75rem;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: .7rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: .25rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .stat-value {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* SECTION WRAPPER */
+    section {
+      width: 100%;
+      max-width: 1200px;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 1rem;
+      text-shadow: 0 4px 16px rgba(0,0,0,.12);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .card-grid {
+        grid-template-columns: repeat(3,1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-card);
+      padding: 1.25rem 1.25rem 1rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,.08);
+    }
+
+    .card h3 {
+      margin: 0 0 .5rem;
+      font-size: 1rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .pill {
+      background: rgba(28,94,44,.08);
+      border: 1px solid rgba(28,94,44,.2);
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 600;
+      padding: .25rem .5rem;
+      color: var(--accent);
+    }
+
+    .card p,
+    .tokenomics-table,
+    .roadmap-phase ul {
+      font-size: .9rem;
+      color: var(--text-dark);
+      margin: 0;
+    }
+
+    /* TOKENOMICS TABLE  */
+    .tokenomics-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: .75rem;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(0,0,0,.06);
+    }
+    .tokenomics-table th {
+      background: var(--accent);
+      color: #fff;
+      font-size: .75rem;
+      text-align: left;
+      padding: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .tokenomics-table td {
+      background: #fff;
+      font-size: .9rem;
+      padding: .75rem;
+      border-bottom: 1px solid var(--border-card);
+      color: var(--text-dark);
+    }
+    .tokenomics-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* ROADMAP */
+    .roadmap-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .roadmap-wrapper {
+        grid-template-columns: repeat(3,1fr);
+      }
+    }
+    .roadmap-phase {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-card);
+      padding: 1.25rem 1.25rem 1rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,.08);
+    }
+    .roadmap-phase h4 {
+      margin: 0 0 .5rem;
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .roadmap-phase ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .roadmap-phase li {
+      margin-bottom: .5rem;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+    .roadmap-phase li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: .8rem;
+      line-height: 1.2;
+    }
+
+    /* FOOTER */
+    footer {
+      width: 100%;
+      max-width: 1200px;
+      padding: 2rem 1.25rem 4rem;
+      text-align: center;
+      font-size: .8rem;
+      color: var(--accent);
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .socials a {
+      text-decoration: none;
+      background: var(--accent);
+      border: 2px solid var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: .8rem;
+      padding: .6rem .9rem;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 24px rgba(28,94,44,.45);
+      min-width: 130px;
+      text-align: center;
+    }
+
+    .disclaimer {
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo-circle">
+        <div class="logo-mouth"></div>
+      </div>
+      <div>
+        <div>Six-8 ($SIX8)</div>
+        <div style="font-size:.75rem; font-weight:400; color:var(--accent);">
+          Six-8 and Doing Great
+        </div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#join" class="cta">Join Community →</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-tag">Brain Glow-Up Meme Coin</div>
+      <h1>Left 67 behind.<br/>Six-8 and doing great.</h1>
+      <p>
+        $SIX8 is the positivity meme coin. From brain rot to brain flex.
+        We’re leveling up the culture with clean vibes, transparent launch,
+        and memes that actually make you feel better instead of worse.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn-main" href="#">Buy $SIX8</a>
+        <a class="btn-ghost" href="#whitepaper">Read Whitepaper</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-chip">Live Stats</div>
+      <h2>
+        Six-8
+        <span class="ticker">$SIX8</span>
+      </h2>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">Total Supply</div>
+          <div class="stat-value">68,000,000,000</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">LP Burn</div>
+          <div class="stat-value">68%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tax</div>
+          <div class="stat-value">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Network</div>
+          <div class="stat-value">Solana</div>
+        </div>
+      </div>
+
+      <p style="font-size:.75rem; color:var(--accent); margin-top:1rem;">
+        “Brain not rotted. Brain upgraded.”
+      </p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">What is Six-8?</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>
+          Meme with a Mission
+          <span class="pill">No Brain Rot</span>
+        </h3>
+        <p>
+          Six-8 is the next step after “67.” We’re done with chaos culture.
+          $SIX8 is about mental clarity, optimism, and feeling good while you
+          touch crypto. Vibes > doom.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>
+          Community Energy
+          <span class="pill">Holder Powered</span>
+        </h3>
+        <p>
+          No shadow boss. No secret tax.
+          We want a real community that wins together,
+          memes together, and builds the culture around
+          “Six-8 and Doing Great.”
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>
+          Mental Wealth
+          <span class="pill">Doing Great</span>
+        </h3>
+        <p>
+          Drops, memes, and challenges focused on the glow-up:
+          sleep, peace, mindset, confidence. We make
+          “feeling okay” viral again.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKENOMICS -->
+  <section id="tokenomics">
+    <h2 class="section-title">Tokenomics</h2>
+
+    <table class="tokenomics-table">
+      <tr>
+        <th>Metric</th>
+        <th>Amount</th>
+        <th>Notes</th>
+      </tr>
+      <tr>
+        <td>Name</td>
+        <td>Six-8</td>
+        <td>Brain glow-up coin</td>
+      </tr>
+      <tr>
+        <td>Ticker</td>
+        <td>$SIX8</td>
+        <td>Say it: “Six-8 and Doing Great”</td>
+      </tr>
+      <tr>
+        <td>Total Supply</td>
+        <td>68,000,000,000</td>
+        <td>Because 68 > 67</td>
+      </tr>
+      <tr>
+        <td>Network</td>
+        <td>Solana</td>
+        <td>Fast, cheap, meme native</td>
+      </tr>
+      <tr>
+        <td>Tax</td>
+        <td>0%</td>
+        <td>Fair play trading</td>
+      </tr>
+      <tr>
+        <td>LP Burn</td>
+        <td>68%</td>
+        <td>Locked liquidity for trust</td>
+      </tr>
+      <tr>
+        <td>Airdrops</td>
+        <td>6.8%</td>
+        <td>Early holders & top meme creators</td>
+      </tr>
+      <tr>
+        <td>Growth / Collabs</td>
+        <td>Reserve 25.2%</td>
+        <td>Marketing, mental health tie-ins, contests</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <h2 class="section-title">Roadmap</h2>
+
+    <div class="roadmap-wrapper">
+
+      <div class="roadmap-phase">
+        <h4>Phase 1 · Awakening the Brain</h4>
+        <ul>
+          <li>Launch on Pump.fun</li>
+          <li>Drop the Six-8 brain logo</li>
+          <li>Spin up X / Telegram / memes</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-phase">
+        <h4>Phase 2 · The Glow-Up</h4>
+        <ul>
+          <li>“Brain Glow Challenge” for holders</li>
+          <li>First airdrops (6.8%)</li>
+          <li>“Six-8 and Doing Great” merch</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-phase">
+        <h4>Phase 3 · Beyond Brain Rot</h4>
+        <ul>
+          <li>Brain avatar NFTs</li>
+          <li>Mini web game: Escape 67</li>
+          <li>Partnerships around mental wellness</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER / JOIN -->
+  <footer id="join">
+    <div class="socials">
+      <a href="#">X / Twitter</a>
+      <a href="#">Telegram</a>
+      <a href="#">Pump.fun</a>
+    </div>
+
+    <div class="disclaimer">
+      $SIX8 is a meme coin made for entertainment, culture, and community.
+      Not financial advice. Always DYOR. We left 67 behind.
+      Now we’re Six-8 — and we’re doing great.
+    </div>
+  </footer>
+
+</body>
+</html>
